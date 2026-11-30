@@ -2,11 +2,21 @@
 package notesapp;
 
 public class Note {
-    public Note(String title, String Content){
-        this.title = title;
+    public Note(String title, String content){
+        this.title = title; //constructor
         this.content = content;
     }
     private String title;   //used private access modifier so the title can only be accessed directly from within the Note class.
     private String content;
 
+// getter for title
+    pubic String getTitle();
+        return title;
+}
+
+
+    // Getter for content
+    public String getContent() {
+        return content;
+    }
 }
