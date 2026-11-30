@@ -1,4 +1,4 @@
-package src.notesapp;
+package notesapp;
 
 public class Note {
     

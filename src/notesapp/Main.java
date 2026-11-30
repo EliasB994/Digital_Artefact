@@ -1,4 +1,5 @@
-package src.notesapp;
+
+package notesapp;
 
 import java.util.Scanner;
 
@@ -6,17 +7,60 @@ public class Main {
 
     public static void main(String[] args) {
 
+        // Display the application banner
         printBanner();
 
-        System.out.println("Welcome to the peak of notetaking\n");
-        {
+        System.out.println(" =====================================");
+        System.out.println(" | Welcome to the peak of notetaking |");
+        System.out.println(" =====================================\n");
+
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+
+        // Keep displaying the menu until the user exits
+        while (running) {
+
             displayMenu();
 
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+
+                case "1":
+                    System.out.println();
+                    System.out.print("Create note selected: ");
+
+                    String content = scanner.nextLine();
+
+                    System.out.println();
+                    System.out.println("Note content: " + content);
+                    break;
+
+                case "2":
+                    System.out.println();
+                    System.out.println("View notes selected.");
+                    break;
+
+                case "3":
+                    running = false;
+                    System.out.println();
+                    System.out.println("Farewell.. See you at the summit.");
+                    break;
+
+                default:
+                    System.out.println("Invalid option. Please try again.");
+                    break;
+            }
+
+            System.out.println();
         }
 
+        // Close Scanner after exiting the loop
+        scanner.close();
     }
 
-    private static void printBanner() { // app banner for TUI
+    private static void printBanner() {
+
         String banner = """
                    _____  .__         .__
                   /  _  \\ |  | ______ |__| ____   ____
@@ -25,43 +69,15 @@ public class Main {
                 \\____|__  /____/   __/|__|___|  /\\___  >
                         \\/     |__|           \\/     \\/
                 """;
+
         System.out.println(banner);
     }
 
     private static void displayMenu() {
-        Scanner scanner = new Scanner(System.in);
-        boolean running = true;
+
         System.out.println("1. Create a new note");
         System.out.println("2. View all notes");
         System.out.println("3. Exit");
         System.out.print("Choose an option: ");
-        String choice = scanner.nextLine();
-
-        switch (choice) {
-            case "1":
-                System.out.println();
-                System.out.print("create note selected: ");
-                String content = scanner.nextLine();
-                Note note = new Note();
-                System.out.println();
-                System.out.println("view notes created: " + content);
-                break;
-            case "2":
-                System.out.println();
-                System.out.println("View note selected");
-                break;
-            case "3":
-                running = false;
-                System.out.println();
-                System.out.println("Farewell.. See you at the summit.");
-                break;
-            default:
-                System.out.println("Invalid option. Please try again.");
-        }
-        System.out.println(); // empty whitespace print that adds a blank line between menu bits for more
-                              // readability
-
-        scanner.close();
-
     }
 }
