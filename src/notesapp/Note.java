@@ -19,3 +19,5 @@ public class Note {
     public String getContent() {
         return content;
 }
+
+}
