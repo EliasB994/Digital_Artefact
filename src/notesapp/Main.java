@@ -38,7 +38,13 @@ public class Main {
 
                 case "2":
                     System.out.println();
-                    System.out.println("View notes selected.");
+                    System.out.println("==================");
+                    System.out.println("=== Your Notes ===");
+                        System.out.println("==================");
+                    System.out.println("No notes created.");
+                    System.out.println("You're yet to make your first note with Alpine!");
+                    System.out.println("Please create a new note to get started.");
+                    System.out.println("Returning to the main menu...");
                     break;
 
                 case "3":
