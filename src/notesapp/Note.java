@@ -10,7 +10,7 @@ public class Note {
     private String content;
 
 // getter for title
-    pubic String getTitle();
+    public String getTitle(){
         return title;
 }
 
@@ -18,5 +18,4 @@ public class Note {
     // Getter for content
     public String getContent() {
         return content;
-    }
 }
