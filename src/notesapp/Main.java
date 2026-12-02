@@ -27,13 +27,8 @@ public class Main {
             switch (choice) {
 
                 case "1":
-                    System.out.println();
-                    System.out.print("Create a new note: "); //initial note message entry
-
-                    System.out.println("Please enter the note title:"); //asks the user for the title
+                    System.out.println("Please enter the note title: "); //asks the user for the title
                     String title = scanner.nextLine();
-
-                    System.out.println();
                     System.out.print("Start typing your note: "); // get the user to enter the note content
 
                     String content = scanner.nextLine();
