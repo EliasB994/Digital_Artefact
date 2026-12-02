@@ -41,9 +41,12 @@ public class Main {
                     System.out.println("==================");
                     System.out.println("=== Your Notes ===");
                         System.out.println("==================");
+                    System.out.println();
                     System.out.println("No notes created.");
+                    System.out.println();
                     System.out.println("You're yet to make your first note with Alpine!");
                     System.out.println("Please create a new note to get started.");
+                    System.out.println();
                     System.out.println("Returning to the main menu...");
                     break;
 
