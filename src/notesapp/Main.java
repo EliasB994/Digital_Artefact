@@ -42,9 +42,12 @@ public class Main {
                     System.out.println("Note content: " + content);
 
                     System.out.println();
-                    System.out.println("Note created!"); //confirmation message for user
+                    System.out.println("Your note has been succesfully created, one step closer to the summit.."); //confirmation message for user
                     System.out.println("Title: " + title);
                     System.out.println("Content: " + content);
+                    System.out.println();
+
+                    System.out.println("All done. Returning to main menu...");
 
                     break; //break the loop
 
