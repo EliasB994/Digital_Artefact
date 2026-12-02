@@ -28,13 +28,25 @@ public class Main {
 
                 case "1":
                     System.out.println();
-                    System.out.print("Create note selected: ");
+                    System.out.print("Create a new note: "); //initial note message entry
+
+                    System.out.println("Please enter the note title:"); //asks the user for the title
+                    String title = scanner.nextLine();
+
+                    System.out.println();
+                    System.out.print("Start typing your note: "); // get the user to enter the note content
 
                     String content = scanner.nextLine();
 
                     System.out.println();
                     System.out.println("Note content: " + content);
-                    break;
+
+                    System.out.println();
+                    System.out.println("Note created!"); //confirmation message for user
+                    System.out.println("Title: " + title);
+                    System.out.println("Content: " + content);
+
+                    break; //break the loop
 
                 case "2":
                     System.out.println();
