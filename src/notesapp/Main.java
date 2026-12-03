@@ -1,6 +1,6 @@
 
 package notesapp;
-
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
@@ -16,7 +16,8 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
-
+        
+        ArrayList<Note> notes = new ArrayList<>();
         // Keep displaying the menu until the user exits
         while (running) {
 
@@ -38,17 +39,19 @@ public class Main {
                         title = scanner.nextLine();
                     }
 
-
+                    System.out.println("Please enter the note content: ");
                     String content = scanner.nextLine();
 
                     System.out.println();
                     System.out.println("Note content: " + content);
 
                     System.out.println();
-                    System.out.println("Your note has been succesfully created, one step closer to the summit.."); //confirmation message for user
                     System.out.println("Title: " + title);
                     System.out.println("Content: " + content);
                     System.out.println();
+
+                    Note newNote = new Note(title, content);
+                    notes.add(newNote);
 
                     System.out.println("All done. Returning to main menu...");
 
@@ -60,14 +63,25 @@ public class Main {
                     System.out.println("=== Your Notes ===");
                         System.out.println("==================");
                     System.out.println();
+
+                    if (notes.isEmpty()) {
                     System.out.println("No notes created.");
                     System.out.println();
                     System.out.println("You're yet to make your first note with Alpine!");
                     System.out.println("Please create a new note to get started.");
+                    }else{
                     System.out.println();
-                    System.out.println("Returning to the main menu...");
-                    break;
 
+                    for (Note note : notes) {
+                        System.out.println("Title: " + note.getTitle());
+                        System.out.println("Content: " + note.getContent());
+                        System.out.println("-------------------------------");
+
+                    }
+
+                    }
+                    System.out.println("that's it...");
+                    break;
                 case "3":
                     running = false;
                     System.out.println();

@@ -2,6 +2,7 @@
 package notesapp;
 
 public class Note {
+    
     public Note(String title, String content){
         this.title = title; //constructor
         this.content = content;
