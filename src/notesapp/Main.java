@@ -28,8 +28,16 @@ public class Main {
 
                 case "1":
                     System.out.println("Please enter the note title: "); //asks the user for the title
+    
                     String title = scanner.nextLine();
-                    System.out.print("Start typing your note: "); // get the user to enter the note content
+
+                    // while loop that keeps on asking the user until the right input is entered
+                    while (title.isBlank()) {
+                        System.out.println("A note must have a title. Please try again.");
+                        System.out.print("Enter note title: ");
+                        title = scanner.nextLine();
+                    }
+
 
                     String content = scanner.nextLine();
 
