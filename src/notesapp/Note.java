@@ -2,7 +2,7 @@
 package notesapp;
 
 public class Note {
-    
+
     public Note(String title, String content){
         this.title = title; //constructor
         this.content = content;
@@ -19,6 +19,8 @@ public class Note {
     // Getter for content
     public String getContent() {
         return content;
+    }
+    public void setContent(String content){
+        this.content = content;
 }
-
 }
