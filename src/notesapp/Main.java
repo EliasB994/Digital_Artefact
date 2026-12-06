@@ -82,7 +82,55 @@ public class Main {
                     }
                     System.out.println("that's it...");
                     break;
+
                 case "3":
+                    System.out.println();
+                    System.out.println("===================");
+                    System.out.println("=== Edit a Note ===");
+                    System.out.println("===================");
+                    System.out.println();
+
+                    if (notes.isEmpty()) {
+                        System.out.println("You currently have no notes available to edit.");
+                        System.out.println("Please create a note first if you wish to edit a note.");
+                    } else {
+                        System.out.println("Select a note to edit:");
+
+                        for (int i = 0; i < notes.size(); i++) {
+                            System.out.println((i + 1) + ". " + notes.get(i).getTitle());
+                                
+                        }
+                        System.out.print("Please enter the note number you wish to edit: ");
+                        String input = scanner.nextLine();
+
+
+                        try {
+                            int noteNumber = Integer.parseInt(input);
+
+                            if (noteNumber >= 1 && noteNumber <= notes.size()) {
+                                Note selectedNote = notes.get(noteNumber - 1);
+                                System.out.println("Current note contnts: " + selectedNote.getContent());
+                                System.out.print("Enter the new content you wish to add: ");
+
+                                String newContent = scanner.nextLine();
+
+                                selectedNote.setContent(newContent);
+
+                                System.out.println("Your note has been succesfully updated!");
+
+                            }else{
+                                System.out.println("Hmm, something went wrong, it seems you've entered an invalid note number. Try again!");
+                            }
+                        } catch (NumberFormatException e) {
+                            System.out.println("Please enter a valid number, try again.");
+                        }
+                    
+                    }
+
+                    System.out.println("\nReturning to main menu...");
+                    break;
+
+                case "4":
                     running = false;
                     System.out.println();
                     System.out.println("Farewell.. See you at the summit.");
@@ -118,7 +166,8 @@ public class Main {
 
         System.out.println("1. Create a new note");
         System.out.println("2. View all notes");
-        System.out.println("3. Exit");
+        System.out.println("3. Edit a note");
+        System.out.println("4. Exit");
         System.out.print("Choose an option: ");
     }
 }
