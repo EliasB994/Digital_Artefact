@@ -90,22 +90,22 @@ public class Main {
                     System.out.println("===================");
                     System.out.println();
 
-                    if (notes.isEmpty()) {
+                    if (notes.isEmpty()) { // mehtod to check if input is empty
                         System.out.println("You currently have no notes available to edit.");
                         System.out.println("Please create a note first if you wish to edit a note.");
                     } else {
-                        System.out.println("Select a note to edit:");
+                        System.out.println("Select a note to edit:"); //upon succesful input
 
                         for (int i = 0; i < notes.size(); i++) {
-                            System.out.println((i + 1) + ". " + notes.get(i).getTitle());
+                            System.out.println((i + 1) + ". " + notes.get(i).getTitle()); // get method for title of the orignal note
                                 
                         }
                         System.out.print("Please enter the note number you wish to edit: ");
                         String input = scanner.nextLine();
 
 
-                        try {
-                            int noteNumber = Integer.parseInt(input);
+                        try { // start of try catch exception
+                            int noteNumber = Integer.parseInt(input); //converts the text entered by the user into an integer
 
                             if (noteNumber >= 1 && noteNumber <= notes.size()) {
                                 Note selectedNote = notes.get(noteNumber - 1);
@@ -147,6 +147,7 @@ public class Main {
         // Close Scanner after exiting the loop
         scanner.close();
     }
+
 
     private static void printBanner() {
 
