@@ -130,7 +130,66 @@ public class Main {
                     System.out.println("\nReturning to main menu...");
                     break;
 
+
                 case "4":
+                    System.out.println();
+                    System.out.println("===================");
+                    System.out.println("=== Delete Note ===");
+                    System.out.println("===================");
+
+                    if (notes.isEmpty()) {
+                        System.out.println("You have no notes to delete");
+                        System.out.println("Please create a new note beforehand if you wish to delete one");
+
+                    }else{
+                        System.out.println("Please select the note you wish to delete");
+
+                        // for loop that displays each notes stored with a labelled number
+                        for (int i = 0; i < notes.size(); i++){
+                            System.out.println((i + 1) + ". " + notes.get(i).getTitle());
+                        }
+
+                    System.out.print("Please enter the note number you wish to delete: ");
+                    String input = scanner.nextLine();
+
+                        // start of my try block for the input validation
+                    try{
+                        int noteNumber = Integer.parseInt(input);
+                        if (noteNumber >= 1 && noteNumber <= notes.size()) {
+
+                            // get the note the user has selected
+                            Note selectedNote = notes.get(noteNumber - 1);
+
+
+                            // quick confirmation to check if the user is sure before deletion
+                            System.out.print("Are you sure you want to delete the following note?: '" + selectedNote.getTitle() + "'? (y/n): ");
+
+                            String userConfirmation = scanner.nextLine();
+
+                            if (userConfirmation.equalsIgnoreCase("y")) {
+                                notes.remove(noteNumber -  1);
+                                System.out.println("Your note has been deleted successfully.");
+                            
+                            }else{
+                                System.out.println("DELETION CANCELLED. ABORTING MISSION. Returning to the main menu...");
+                            }
+
+
+                            } else { // else statement, basic input validation
+                                System.out.println("Invalid note number. Please enter a valid note number and try again");
+                            }
+
+                        } catch (NumberFormatException e) {
+                            System.out.println("\nSomething went wrong. Please ensure you have actually entered a number or maybe enter a valid number.");
+                        }
+                    }
+
+                    System.out.println("\nAll done, returning to the main menu...");
+                    break;
+
+                    
+            
+                case "5":
                     running = false;
                     System.out.println();
                     System.out.println("Farewell.. See you at the summit.");
@@ -168,7 +227,8 @@ public class Main {
         System.out.println("1. Create a new note");
         System.out.println("2. View all notes");
         System.out.println("3. Edit a note");
-        System.out.println("4. Exit");
+        System.out.println("4. Delete a note");
+        System.out.println("5. Exit");
         System.out.print("Choose an option: ");
     }
 }
