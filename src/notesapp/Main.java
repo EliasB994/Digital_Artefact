@@ -1,5 +1,5 @@
-
 package notesapp;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -17,7 +17,19 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
         
-        ArrayList<Note> notes = new ArrayList<>();
+        FileNoteRepository repository;
+        ArrayList<Note> notes;
+
+        try {
+            repository = new FileNoteRepository();
+            notes = repository.loadNotes();
+
+            System.out.println(notes.size() + " saved notes loaded.");
+        } catch (Exception e) {
+            System.out.println("ERROR: unable to load notes: " + e.getMessage());
+            scanner.close();
+            return;
+        }
         // Keep displaying the menu until the user exits
         while (running) {
 
@@ -51,11 +63,19 @@ public class Main {
                     System.out.println();
 
                     Note newNote = new Note(title, content);
-                    notes.add(newNote);
+                    try {
+                        repository.saveNote(newNote);
+                        notes.add(newNote);
+
+                        System.out.println("Your note was saved succesfully");
+                    
+                    } catch (IOException e) {
+                        System.out.println("There was an error while trying to save your note: " + e.getMessage());
+                    }
 
                     System.out.println("All done. Returning to main menu...");
 
-                    break; //break the loop
+                    break; 
 
                 case "2":
                     System.out.println();
