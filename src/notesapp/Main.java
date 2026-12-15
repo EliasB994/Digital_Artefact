@@ -216,8 +216,14 @@ public class Main {
                             String userConfirmation = scanner.nextLine();
 
                             if (userConfirmation.equalsIgnoreCase("y")) {
-                                notes.remove(noteNumber -  1);
-                                System.out.println("Your note has been deleted successfully.");
+
+                                try {
+                                    repository.deleteNote(selectedNote);
+                                    notes.remove(noteNumber - 1);
+                                    System.out.println("Your note has been neutralised");
+                                } catch (IOException e) {
+                                    System.out.println("We ran into an issue deleting the note: " + e.getMessage());
+                                }
                             
                             }else{
                                 System.out.println("DELETION CANCELLED. ABORTING MISSION. Returning to the main menu...");
