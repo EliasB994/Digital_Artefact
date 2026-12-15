@@ -140,30 +140,46 @@ public class Main {
 
                                 if (editChoice.equals("1")) {
 
-                                    System.out.print("Please enter the additional content you wish to add, it will appear in a line below your current content:");
+                                    System.out.print("/nPlease enter the additional content you wish to add");
+                                    System.out.println("it will appear in a line below your current content:");
                                     String additionalContent = scanner.nextLine();
 
                                     updatedContent = oldContent + "\n" + additionalContent;
 
                                 }else if (editChoice.equals("2")){
-                                    System.out.print("Please enter the new content you wish to overwrite your current one with: ");
+                                    System.out.print("/nPlease enter the new content you wish to overwrite your current one with: ");
                                     updatedContent = scanner.nextLine();
+
+                            
 
 
                             }else{
                                 System.out.println("\nHmm, something went wrong, it seems you've entered an invalid note number. Try again!");
+                            break;
+
                             }
-                        }
-                        } catch (NumberFormatException e) {
-                            System.out.println("Please enter a valid number, try again.");
-                        }
-                    
+
+
+                    // Update the note
+                    selectedNote.setContent(updatedContent);
+                    // Save the changes to the md file
+                    try {
+                        repository.saveNote(selectedNote);
+                        System.out.println("Your note has successfully been updated and saved!");
+
+                    } catch (IOException e) {
+                        selectedNote.setContent(oldContent);
+                        System.out.println("Error saving: " + e.getMessage());
                     }
 
-                    System.out.println("\nReturning to main menu...");
-                    break;
-
-
+                } else {
+                System.out.println("Invalid note number. Please try again.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid note number. Please enter a valid note number and try again.");
+            }
+            break;
+        }
                 case "4":
                     System.out.println();
                     System.out.println("===================");
