@@ -129,18 +129,31 @@ public class Main {
 
                             if (noteNumber >= 1 && noteNumber <= notes.size()) {
                                 Note selectedNote = notes.get(noteNumber - 1);
-                                System.out.println("Current note contnts: " + selectedNote.getContent());
-                                System.out.print("Enter the new content you wish to add: ");
+                                System.out.println("Current note contents: " + selectedNote.getContent());
+                                System.out.print("\n1. Add something new to the existing content");
+                                System.out.println("\n2. Replace the current contents");
+                                System.out.print("Please choose an option: ");
+                                String editChoice = scanner.nextLine();
 
-                                String newContent = scanner.nextLine();
+                                String oldContent = selectedNote.getContent();
+                                String updatedContent;
 
-                                selectedNote.setContent(newContent);
+                                if (editChoice.equals("1")) {
 
-                                System.out.println("Your note has been succesfully updated!");
+                                    System.out.print("Please enter the additional content you wish to add, it will appear in a line below your current content:");
+                                    String additionalContent = scanner.nextLine();
+
+                                    updatedContent = oldContent + "\n" + additionalContent;
+
+                                }else if (editChoice.equals("2")){
+                                    System.out.print("Please enter the new content you wish to overwrite your current one with: ");
+                                    updatedContent = scanner.nextLine();
+
 
                             }else{
-                                System.out.println("Hmm, something went wrong, it seems you've entered an invalid note number. Try again!");
+                                System.out.println("\nHmm, something went wrong, it seems you've entered an invalid note number. Try again!");
                             }
+                        }
                         } catch (NumberFormatException e) {
                             System.out.println("Please enter a valid number, try again.");
                         }
