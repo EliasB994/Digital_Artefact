@@ -98,6 +98,8 @@ The `Note` class keeps its fields private and uses getter and setter methods to 
 
 Alpine also expects markdown files to follow its own saved-note format, so files written by other tools might not load properly, so perhaps don't load incredibly complex markdown notes from obsidian with complex formatting into the humble TUI app. Thank you and that is all.
 
+#
+
 <div align="center">
 
 *Alpine. See you at the summit.*
